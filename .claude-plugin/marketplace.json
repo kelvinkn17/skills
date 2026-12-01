@@ -4,6 +4,13 @@
   "description": "Agent skills by kelvinkn17",
   "plugins": [
     {
+      "name": "cool-particles",
+      "source": "./",
+      "strict": false,
+      "description": "Objects, words, logos and scenes as glowing 3D dot clouds that morph and export to video",
+      "skills": ["./skills/cool-particles"]
+    },
+    {
       "name": "fun-isometric",
       "source": "./",
       "strict": false,

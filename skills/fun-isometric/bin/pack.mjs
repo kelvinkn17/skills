@@ -13,10 +13,11 @@ const die = (m) => (console.error(`pack: ${m}`), process.exit(1))
 const run = (cmd, args, opts) => execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8', ...opts })
 const list = (...args) => run('git', ['ls-files', ...args, '.']).split('\n').filter(Boolean)
 
-// a stray local file would ship to everyone, so only committed files go in
+// a stray local file would ship to everyone, so only committed files go in; --preview is for looking locally
+const preview = process.argv.includes('--preview')
 const stray = list('-o', '--exclude-standard')
-if (stray.length) die(`commit or ignore these first:\n${stray.join('\n')}`)
-const files = list()
+if (stray.length && !preview) die(`commit or ignore these first:\n${stray.join('\n')}`)
+const files = preview ? [...list(), ...stray] : list()
 
 // zip appends to an existing archive, so start clean
 const download = path.join(PUBLIC, `${NAME}.zip`)

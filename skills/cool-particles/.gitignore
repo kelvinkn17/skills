@@ -1,0 +1,6 @@
+.vercel
+.env*
+node_modules
+dist
+public/cool-particles.zip
+public/.well-known/

@@ -84,6 +84,9 @@ function Install() {
         <code>{INSTALL}</code>
         <CopyButton text={INSTALL} what="install" />
       </div>
+      <a className="fi-listing" href="https://www.skills.sh/kelvinkn17/skills/fun-isometric" target="_blank" rel="noopener" onClick={() => track('Open skills.sh')}>
+        View on skills.sh
+      </a>
       <p className="fi-label">Or download the skill and unzip it into your skills folder.</p>
       <div className="fi-command">
         <code>{UNZIP}</code>
@@ -401,6 +404,9 @@ export default function Page({ className, children }: { className?: string; chil
         <nav className="fi-links" aria-label="Site">
           <a href="#make">Make</a>
           <a href="#examples">Examples</a>
+          <a href="/" onClick={() => track('Open hub')}>
+            More skills
+          </a>
           <a className="fi-btn fi-hub" href={REPO} target="_blank" rel="noopener" onClick={() => track('Open GitHub', { from: 'nav' })}>
             GitHub
           </a>

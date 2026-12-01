@@ -325,6 +325,15 @@
     line-height: 1.04;
     letter-spacing: -0.05em;
   }
+  .show-fun .fi-listing {
+    align-self: start;
+    justify-self: start;
+    padding: 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .show-fun .fi-meta {
     max-width: 30em;
     margin: 0;
