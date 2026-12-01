@@ -72,7 +72,7 @@ function Chips<T extends string>({ label, options, value, set, render }: { label
   )
 }
 
-const swatch = (spec: string, light: boolean) => ({ background: `linear-gradient(90deg, ${paletteOf(spec, light).stops.join(', ')})` })
+const swatch = (spec: string) => ({ background: `linear-gradient(90deg, ${paletteOf(spec, false).stops.join(', ')})` })
 
 type PaletteChoice = keyof typeof PALETTES | 'brand' | 'mono' | 'hue'
 
@@ -89,7 +89,6 @@ function Maker({ pick, fallback }: { pick: Pick; fallback: () => void }) {
   const [style, setStyle] = useState<Style>('round')
   const [fx, setFx] = useState<Fx[]>(['bloom'])
   const [view, setView] = useState<View | 'auto'>('auto')
-  const [ground, setGround] = useState<'dark' | 'light'>('dark')
 
   // a tile picked in the wall lands here
   useEffect(() => {
@@ -149,7 +148,7 @@ function Maker({ pick, fallback }: { pick: Pick; fallback: () => void }) {
           set={setChoice}
           render={(o) => (
             <>
-              <i style={swatch(o === 'brand' ? `brand ${brand[0]} ${brand[1]}` : o === 'mono' ? `mono ${mono}` : o === 'hue' ? `hue ${hue}` : String(o), ground === 'light')} aria-hidden />
+              <i style={swatch(o === 'brand' ? `brand ${brand[0]} ${brand[1]}` : o === 'mono' ? `mono ${mono}` : o === 'hue' ? `hue ${hue}` : String(o))} aria-hidden />
               {o}
             </>
           )}
@@ -194,7 +193,7 @@ function Maker({ pick, fallback }: { pick: Pick; fallback: () => void }) {
         <Chips label="View" options={['auto', ...VIEW_NAMES] as const} value={view} set={setView} />
       </div>
       <div className="cp-out">
-        <div className="cp-stage" data-ground={ground} style={{ background: groundOf(ground).hex }}>
+        <div className="cp-stage" style={{ background: groundOf('dark').hex }}>
           <Dots
             model={model}
             motion={motion === 'auto' ? undefined : motion}
@@ -202,14 +201,11 @@ function Maker({ pick, fallback }: { pick: Pick; fallback: () => void }) {
             dotStyle={style}
             fx={fx}
             view={view === 'auto' ? undefined : view}
-            ground={ground}
+            ground="dark"
             fill
             onFallback={fallback}
             label={`Preview: ${model.name}`}
           />
-          <button type="button" className="cp-chip cp-ground" onClick={() => setGround(ground === 'dark' ? 'light' : 'dark')}>
-            {ground === 'dark' ? 'Try on light' : 'Back to dark'}
-          </button>
         </div>
         <Command text={command} what="maker" />
         <p className="cp-note">The preview uses the built in {model.name}. Your agent draws whatever you name.</p>

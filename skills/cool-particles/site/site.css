@@ -353,18 +353,9 @@
     width: 100%;
     height: min(640px, calc(100svh - 220px));
     min-height: 320px;
-    border-radius: 32px;
-  }
-  .show-cool .cp-chip.cp-ground {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    background: var(--card-2);
-    color: var(--ink);
-  }
-  /* the dark stage sits on the dark page, a card fill around it marks the edge */
-  .show-cool .cp-stage[data-ground='dark'] {
+    /* the dark stage sits on the dark page, a card fill around it marks the edge */
     border: 8px solid var(--card);
+    border-radius: 32px;
   }
 
   .show-cool .cp-wall {
