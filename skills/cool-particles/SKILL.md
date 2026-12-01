@@ -141,6 +141,8 @@ colours by height or tone), `fill: false` edges only, `solid: false` lets hidden
 - `live` holds only what moves, rebuilt every frame. A few thousand dots is comfortable, 8000 is the ceiling.
 - Loops are seamless by construction: use `p` with whole turns (`p * 3 * TAU`) or `(p * 3 + offset) % 1`. Use `seeded(n)`, never
   `Math.random`.
+- `view: 'orbit'` already turns the camera once a loop. A part spun `p * TAU` in `live` turns with it and looks frozen, so spin it
+  `p * 2 * TAU` or faster, or use `iso` or `front`.
 
 ## Motions
 
@@ -224,5 +226,6 @@ bun <skill>/bin/cp.mjs export path/to/mine.ts lighthouse --px 1080 --fx bloom,gr
 Writes `lighthouse.webm` (alpha), `lighthouse.mp4` (HEVC alpha for Safari, macOS only) and `lighthouse.png`. Add
 `--fill --ground '#0a0b10'` for a flat H.264 video, `--size 1080x1350` for other shapes, `--ground light` for light pages.
 The default export is bright dots on transparency, meant for dark pages; use `--ground light` for light ones. Grain more than
-doubles the file size, leave it off for web video. Dots compress badly: expect 10 to 15 MB for a 6 s loop at 1080, so export
-web video at 480 to 720, or play the model live. `check` ignores effects, so leave room around a model that blooms or trails.
+doubles the file size, leave it off for web video. Dots compress badly: a 6 s loop at 1080 runs about 30 to 40 MB as webm and
+22 MB as mp4, and about 9 to 14 MB and 8 to 9 MB at 480. For a web page export at 480 or play the model live.
+`check` ignores effects, so leave room around a model that blooms or trails.
