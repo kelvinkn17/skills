@@ -9,13 +9,17 @@ import { Sticker } from '../kit/Sticker'
 import { ColorArea, ColorPicker, ColorSlider, ColorSwatch, Input, Label, ListBox, Select, Slider, TextField, ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import type { CSSProperties, ReactNode } from 'react'
 import type { Icon, Motion, Palette, PaletteName, View } from '../kit/fun'
+import coolArt from './more-cool.webp'
 
 const REPO = 'https://github.com/kelvinkn17/skills'
 const MAKER = { name: 'Kelvin Adithya', url: 'https://x.com/KelvinAdithya', follow: 'https://x.com/intent/follow?screen_name=KelvinAdithya' }
+const X_PATH =
+  'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'
 const EXAMPLE = 'a pen scribbling on a square pad'
 
 // one command for every agent, the CLI asks which ones and where; the zip skips Node
-const SITE = 'https://skills.klvn.dev/fun-isometric'
+const HUB = 'https://skills.klvn.dev'
+const SITE = `${HUB}/fun-isometric`
 const INSTALL = 'npx skills add kelvinkn17/skills@fun-isometric'
 const UNZIP = 'unzip fun-isometric.zip -d ~/.claude/skills'
 
@@ -394,6 +398,11 @@ export default function Page({ className, children }: { className?: string; chil
     <main className={className ? `show-fun ${className}` : 'show-fun'} style={{ '--fi-tint': tint } as CSSProperties}>
       <header className="fi-nav">
         <p className="fi-brand">
+          <a className="fi-back" href={HUB} aria-label="All skills" title="All skills" onClick={() => track('Open hub', { from: 'back' })}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
+              <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
           <a className="fi-word" href="#top">
             fun-isometric
           </a>
@@ -412,10 +421,7 @@ export default function Page({ className, children }: { className?: string; chil
           </a>
           <a className="fi-btn fi-follow" href={MAKER.follow} target="_blank" rel="noopener" aria-label={`Follow ${MAKER.name} on X`} onClick={() => track('Follow on X')}>
             <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden>
-              <path
-                fill="currentColor"
-                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-              />
+              <path fill="currentColor" d={X_PATH} />
             </svg>
             Follow
           </a>
@@ -428,7 +434,7 @@ export default function Page({ className, children }: { className?: string; chil
         </div>
         <h1 className="fi-display">/fun-isometric</h1>
         <p className="fi-lede">
-          A skill for Claude Code and Codex. Name an object and what it does, and it comes back as an isometric sticker looping on real
+          Name an object and what it does, and it comes back as an isometric sticker looping on real
           keyframes, in any palette.
         </p>
         <Install />
@@ -456,6 +462,36 @@ export default function Page({ className, children }: { className?: string; chil
               <p className="fi-meta">{MOVES[icon.name]}</p>
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section className="fi-sec" id="more">
+        <header className="fi-head">
+          <h2 className="fi-h2">More skills.</h2>
+        </header>
+        <ul className="fi-more">
+          <li>
+            <a className="fi-other" href={`${HUB}/cool-particles`} onClick={() => track('Open skill', { skill: 'cool-particles' })}>
+              <img src={coolArt} width="640" height="640" alt="" loading="lazy" />
+              <strong>/cool-particles</strong>
+              <span>Objects and scenes as glowing 3D dot clouds that morph and export to video.</span>
+            </a>
+          </li>
+          <li className="fi-soon">
+            <strong>More skills are coming</strong>
+            <span className="fi-meta">Follow me on X to catch the next one.</span>
+            <p>
+              <a className="fi-btn fi-follow" href={MAKER.follow} target="_blank" rel="noopener" onClick={() => track('Follow on X')}>
+                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden>
+                  <path fill="currentColor" d={X_PATH} />
+                </svg>
+                Follow on X
+              </a>
+              <a className="fi-btn" href={HUB} onClick={() => track('Open hub', { from: 'more' })}>
+                All skills
+              </a>
+            </p>
+          </li>
         </ul>
       </section>
 

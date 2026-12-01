@@ -1,4 +1,5 @@
 import './site.css'
+import funArt from './more-fun.webp'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { track } from '@vercel/analytics'
 import { Dots } from '../kit/DotsView'
@@ -8,7 +9,8 @@ import { gem, globe, heart, models, rocket, scenes } from '../kit/models'
 
 const REPO = 'https://github.com/kelvinkn17/skills'
 const MAKER = { name: 'Kelvin Adithya', url: 'https://x.com/KelvinAdithya', follow: 'https://x.com/intent/follow?screen_name=KelvinAdithya' }
-const SITE = 'https://skills.klvn.dev/cool-particles'
+const HUB = 'https://skills.klvn.dev'
+const SITE = `${HUB}/cool-particles`
 const INSTALL = 'npx skills add kelvinkn17/skills@cool-particles'
 const LISTING = 'https://www.skills.sh/kelvinkn17/skills/cool-particles'
 const UNZIP = 'unzip cool-particles.zip -d ~/.claude/skills'
@@ -243,6 +245,11 @@ export default function Page({ className, children }: { className?: string; chil
     <main className={className ? `show-cool ${className}` : 'show-cool'} style={{ '--cp-ground': groundOf('dark').hex } as CSSProperties}>
       <header className="cp-nav">
         <p className="cp-brand">
+          <a className="cp-back" href={HUB} aria-label="All skills" title="All skills" onClick={() => track('Open hub', { from: 'back' })}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
+              <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
           <a className="cp-word" href="#top">
             cool-particles
           </a>
@@ -272,7 +279,7 @@ export default function Page({ className, children }: { className?: string; chil
       <section className="cp-hero" id="top">
         <div className="cp-intro">
           <h1>/cool-particles</h1>
-          <p className="cp-lede">A skill for Claude Code and Codex. Name an object and it comes back as a glowing 3D dot cloud that moves, morphs and exports to video.</p>
+          <p className="cp-lede">Name an object and it comes back as a glowing 3D dot cloud that moves, morphs and exports to video.</p>
           <p className="cp-label">Add it with one command, on Node 22 or newer.</p>
           <Command text={INSTALL} what="install" />
           <p className="cp-note">
@@ -317,6 +324,36 @@ export default function Page({ className, children }: { className?: string; chil
           {ALL.map((model) => (
             <Tile key={model.name} model={model} open={() => open(model.name)} fallback={fallback} />
           ))}
+        </ul>
+      </section>
+
+      <section className="cp-sec" id="more">
+        <header>
+          <h2>More skills</h2>
+        </header>
+        <ul className="cp-more">
+          <li>
+            <a className="cp-other" href={`${HUB}/fun-isometric`} onClick={() => track('Open skill', { skill: 'fun-isometric' })}>
+              <img src={funArt} width="640" height="640" alt="" loading="lazy" />
+              <strong>/fun-isometric</strong>
+              <span>Isometric stickers with a thick outline, looping on real animation keys.</span>
+            </a>
+          </li>
+          <li className="cp-soon">
+            <strong>More skills are coming</strong>
+            <span>Follow me on X to catch the next one.</span>
+            <p>
+              <a className="cp-btn cp-solid" href={MAKER.follow} target="_blank" rel="noopener" onClick={() => track('Follow on X')}>
+                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden>
+                  <path fill="currentColor" d={X_PATH} />
+                </svg>
+                Follow on X
+              </a>
+              <a className="cp-btn" href={HUB} onClick={() => track('Open hub', { from: 'more' })}>
+                All skills
+              </a>
+            </p>
+          </li>
         </ul>
       </section>
 

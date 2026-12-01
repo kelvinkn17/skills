@@ -56,6 +56,20 @@
     min-width: 0;
     margin: 0;
   }
+  .show-fun .fi-back {
+    display: grid;
+    flex: none;
+    align-self: center;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--card-2);
+  }
+  .show-fun .fi-word,
+  .show-fun .fi-by {
+    line-height: 36px;
+  }
   .show-fun .fi-word {
     font-size: 18px;
     font-weight: 500;
@@ -599,6 +613,67 @@
     width: calc(100% + 16px) !important;
   }
 
+  .show-fun .fi-more {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .show-fun .fi-other,
+  .show-fun .fi-soon {
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: 6px;
+    height: 100%;
+    padding: 28px;
+    border-radius: 32px;
+  }
+  .show-fun .fi-other {
+    background: #06070b;
+    color: #f2f3f7;
+    text-decoration: none;
+    transition: translate 200ms var(--ease);
+  }
+  .show-fun .fi-other:hover {
+    translate: 0 -2px;
+  }
+  .show-fun .fi-other img {
+    justify-self: center;
+    width: min(100%, 320px);
+    height: auto;
+  }
+  .show-fun .fi-other strong {
+    font: 500 24px var(--mono);
+    letter-spacing: -0.05em;
+  }
+  .show-fun .fi-other span {
+    max-width: 42ch;
+    color: #9a9fae;
+  }
+  .show-fun .fi-soon {
+    align-content: center;
+    justify-items: center;
+    background: var(--card);
+    text-align: center;
+  }
+  .show-fun .fi-soon strong {
+    max-width: 14ch;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .show-fun .fi-soon p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0 0;
+  }
   .show-fun .fi-foot {
     display: flex;
     flex-wrap: wrap;
@@ -639,6 +714,12 @@
     }
     .show-fun .fi-scrub {
       width: 170px;
+    }
+  }
+  /* beside the back button the byline no longer fits whole */
+  @media (max-width: 460px) {
+    .show-fun .fi-by {
+      display: none;
     }
   }
 }

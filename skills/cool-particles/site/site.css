@@ -63,6 +63,20 @@
     min-width: 0;
     white-space: nowrap;
   }
+  .show-cool .cp-back {
+    display: grid;
+    flex: none;
+    align-self: center;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--card-2);
+  }
+  .show-cool .cp-word,
+  .show-cool .cp-by {
+    line-height: 36px;
+  }
   .show-cool .cp-word {
     font-size: 18px;
     font-weight: 560;
@@ -397,6 +411,68 @@
     font-size: 13px;
   }
 
+  .show-cool .cp-more {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 8px;
+    list-style: none;
+  }
+  .show-cool .cp-other,
+  .show-cool .cp-soon {
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: 6px;
+    height: 100%;
+    padding: 28px;
+    border-radius: 32px;
+  }
+  .show-cool .cp-other {
+    background: #ffffff;
+    color: #0b0b0c;
+    transition: transform 200ms;
+  }
+  .show-cool .cp-other:hover {
+    transform: translateY(-2px);
+  }
+  .show-cool .cp-other img {
+    justify-self: center;
+    width: min(100%, 320px);
+    height: auto;
+  }
+  .show-cool .cp-other strong {
+    font: 500 24px var(--mono);
+    letter-spacing: -0.05em;
+  }
+  .show-cool .cp-other span {
+    max-width: 42ch;
+    color: #5a5a60;
+  }
+  .show-cool .cp-soon {
+    align-content: center;
+    justify-items: center;
+    background: var(--card);
+    text-align: center;
+  }
+  .show-cool .cp-soon strong {
+    max-width: 14ch;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .show-cool .cp-soon span {
+    margin-top: 8px;
+    color: var(--muted);
+  }
+  .show-cool .cp-soon p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
   .show-cool .cp-foot {
     display: flex;
     flex-wrap: wrap;
@@ -467,6 +543,12 @@
     }
     .show-cool code {
       font-size: 12.5px;
+    }
+  }
+  /* beside the back button the byline no longer fits whole */
+  @media (max-width: 460px) {
+    .show-cool .cp-by {
+      display: none;
     }
   }
 }
