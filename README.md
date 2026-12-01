@@ -1,13 +1,14 @@
-# skills
+# Animation skills for Claude Code and Codex
 
 [![skills.sh](https://www.skills.sh/b/kelvinkn17/skills)](https://www.skills.sh/kelvinkn17/skills)
 
-Agent skills I build and use. Each lives in `skills/<name>/` with its `SKILL.md` and everything it runs.
+Two free, MIT licensed agent skills. Your agent draws the graphic, animates it and hands you code or transparent video.
+Each lives in `skills/<name>/` with its `SKILL.md` and everything it runs.
 
-| Skill | What it does |
+| You want | Skill |
 | --- | --- |
-| [cool-particles](skills/cool-particles) | Draws objects, words, logos and scenes as glowing 3D dot clouds that morph and export to video. [Try the generator](https://skills.klvn.dev/cool-particles) |
-| [fun-isometric](skills/fun-isometric) | Draws isometric stickers and animates them on real keyframes. Any object, any palette, four facings. [Try the generator](https://skills.klvn.dev/fun-isometric) |
+| A glowing 3D particle hero, a particle logo, a morphing point cloud | [cool-particles](skills/cool-particles). [Try the generator](https://skills.klvn.dev/cool-particles) |
+| Animated icons for onboarding, empty states and feature cards, without After Effects | [fun-isometric](skills/fun-isometric). [Try the generator](https://skills.klvn.dev/fun-isometric) |
 
 fun-isometric is heavily inspired by the stickers in [Slush](https://slush.app).
 

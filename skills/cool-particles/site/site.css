@@ -464,6 +464,29 @@
     gap: 8px;
     margin-top: 20px;
   }
+  .show-cool .cp-faq {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+    gap: 8px;
+    margin: 0;
+  }
+  .show-cool .cp-faq div {
+    border-radius: 24px;
+    background: var(--card);
+    padding: 24px 28px;
+  }
+  .show-cool .cp-faq dt {
+    font-size: 18px;
+    font-weight: 560;
+    letter-spacing: -0.025em;
+  }
+  .show-cool .cp-faq dd {
+    max-width: 60ch;
+    margin: 8px 0 0;
+    color: var(--muted);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
   .show-cool .cp-foot {
     display: flex;
     flex-wrap: wrap;

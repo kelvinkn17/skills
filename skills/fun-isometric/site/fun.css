@@ -613,6 +613,29 @@
     width: calc(100% + 16px) !important;
   }
 
+  .show-fun .fi-faq {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+    gap: 8px;
+    margin: 0;
+  }
+  .show-fun .fi-faq div {
+    border-radius: 24px;
+    background: var(--card);
+    padding: 24px 28px;
+  }
+  .show-fun .fi-faq dt {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+  .show-fun .fi-faq dd {
+    max-width: 60ch;
+    margin: 8px 0 0;
+    color: var(--muted);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
   .show-fun .fi-more {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));

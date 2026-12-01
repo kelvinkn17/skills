@@ -16,6 +16,18 @@ const LISTING = 'https://www.skills.sh/kelvinkn17/skills/cool-particles'
 const UNZIP = 'unzip cool-particles.zip -d ~/.claude/skills'
 
 const ALL = [...models, ...scenes]
+
+// the questions people ask an assistant before installing, answered in text a crawler can quote
+const FAQ: Array<[string, string]> = [
+  ['What is cool-particles?', 'A free, open source agent skill for Claude Code and Codex. You name an object, logo or scene, and your agent draws it as a glowing 3D dot cloud in WebGL2, with motion on a seamless loop.'],
+  ['How much does it cost?', 'The skill is free under the MIT license. You only pay for the coding agent you already use.'],
+  ['What do I get back?', 'A model file that plays live on a web page with no dependencies, or a looping video with a transparent background (webm, plus HEVC mp4 on macOS) and a poster image.'],
+  ['Can I use it in React, Next.js or Vite?', 'Yes. A React component ships with the kit: <Dots model={rocket} palette="ice" /> inside a box with a height. In Next.js, render it from a client component. Without React, call play() on a canvas.'],
+  ['Can it turn my logo or a 3D file into particles?', 'Yes. It builds clouds from text, SVG paths, image or SVG logos and .glb meshes, and can morph one shape into the next.'],
+  ['How is it different from tsParticles or Spline?', 'tsParticles is a library you configure, mostly for particle backgrounds. Spline is a visual 3D editor. With cool-particles your agent draws the exact object you describe and hands you code you own.'],
+  ['What do I need?', 'Node 22 or newer to install. Live playback needs a browser with WebGL2. Checks and video export run on Bun and ffmpeg.'],
+  ['What can it not do?', 'It does not draw people, faces or hands, because dot figures read badly. Ask for the thing that stands for them, like a desk setup or a chat bubble.'],
+]
 const HERO = morph([gem, rocket, globe, heart], { hop: 3.2, name: 'a gem, a rocket, a globe and a heart' })
 const EXAMPLE = 'a rocket launching'
 const IDEAS = ['gem', 'rocket', 'globe', 'headphones', 'trophy', 'coins', 'desk']
@@ -321,6 +333,20 @@ export default function Page({ className, children }: { className?: string; chil
             <Tile key={model.name} model={model} open={() => open(model.name)} fallback={fallback} />
           ))}
         </ul>
+      </section>
+
+      <section className="cp-sec" id="questions">
+        <header>
+          <h2>Questions</h2>
+        </header>
+        <dl className="cp-faq">
+          {FAQ.map(([q, a]) => (
+            <div key={q}>
+              <dt>{q}</dt>
+              <dd>{a}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="cp-sec" id="more">

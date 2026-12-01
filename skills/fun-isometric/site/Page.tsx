@@ -51,6 +51,18 @@ const MOVES: Record<string, string> = {
   battery: 'float, twinkle',
 }
 
+// the questions people ask an assistant before installing, answered in text a crawler can quote
+const FAQ: Array<[string, string]> = [
+  ['What is fun-isometric?', 'A free, open source agent skill for Claude Code and Codex. You name an object and what it does, and your agent draws it as an isometric sticker with a thick outline, animated on real keyframes.'],
+  ['How much does it cost?', 'The skill is free under the MIT license. You only pay for the coding agent you already use.'],
+  ['Do I need After Effects or Lottie?', 'No. The motion presets are written as After Effects style keyframes and played by a small runtime in the kit, the way lottie-web reads them. There is no Lottie player to install.'],
+  ['What do I get back?', 'An icon module that plays live on canvas, or a looping video with a transparent background (webm, plus HEVC mp4 on macOS) and a poster image.'],
+  ['Can I use it in React or Next.js?', 'Yes. A React component ships with the kit: <Sticker icon={coins} />. Without React, call play() on a canvas. Server rendering is safe.'],
+  ['Can it match my brand colours?', 'Yes. Pick one of six palettes, give it one or two brand colours, shift the hue, or set all six colour slots yourself.'],
+  ['What is it good for?', 'Onboarding screens, empty states, feature cards, success moments and anywhere a flat icon looks too quiet.'],
+  ['What do I need?', 'Node 22 or newer to install. Live stickers need a web page with canvas. Checks and video export run on Bun and ffmpeg.'],
+]
+
 // Copy rolls up into a drawn check and Copied on a spring, and the pill bounces once per copy
 function CopyButton({ text, what, disabled }: { text: string; what: 'install' | 'maker'; disabled?: boolean }) {
   const [hits, setHits] = useState(0)
@@ -463,6 +475,20 @@ export default function Page({ className, children }: { className?: string; chil
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="fi-sec" id="questions">
+        <header className="fi-head">
+          <h2 className="fi-h2">Questions.</h2>
+        </header>
+        <dl className="fi-faq">
+          {FAQ.map(([q, a]) => (
+            <div key={q}>
+              <dt>{q}</dt>
+              <dd>{a}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="fi-sec" id="more">
